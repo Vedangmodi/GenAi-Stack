@@ -1,0 +1,49 @@
+.create-stack-modal {
+  width: 500px;
+  max-width: 90vw;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+  margin: 0;
+}
+
+.modal-close {
+  color: #6B7280;
+  padding: 4px;
+}
+
+.modal-close:hover {
+  color: #374151;
+  background-color: #F3F4F6;
+}
+
+.create-stack-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.modal-actions .btn {
+  padding: 10px 20px;
+  font-size: 14px;
+}

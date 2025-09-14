@@ -1,0 +1,151 @@
+.reactflow-wrapper {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background: #F8FAFC;
+}
+
+.reactflow-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom node styles */
+.custom-node {
+  background: white;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  min-width: 180px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.custom-node:hover {
+  border-color: #94A3B8;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.custom-node.selected {
+  border-color: #44924C;
+  box-shadow: 0 0 0 3px rgba(68, 146, 76, 0.2);
+}
+
+.node-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0F172A;
+}
+
+.node-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.node-body {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #64748B;
+  min-height: 40px;
+}
+
+.node-handle {
+  width: 8px;
+  height: 8px;
+  background: #94A3B8;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.node-handle.source {
+  background: #44924C;
+}
+
+.node-handle.target {
+  background: #3B82F6;
+}
+
+/* Edge styles */
+.react-flow__edge-path {
+  stroke-width: 2;
+  stroke: #94A3B8;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #44924C;
+  stroke-width: 3;
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: dashdraw 0.5s linear infinite;
+}
+
+@keyframes dashdraw {
+  from {
+    stroke-dashoffset: 10;
+  }
+}
+
+/* Background pattern */
+.react-flow__background {
+  background-color: #F8FAFC;
+}
+
+.react-flow__background pattern {
+  fill: #E2E8F0;
+}
+
+/* Controls styling */
+.react-flow__controls {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #E2E8F0;
+  background: white;
+}
+
+.react-flow__controls button {
+  border-bottom: 1px solid #E2E8F0;
+  background: white;
+  color: #64748B;
+}
+
+.react-flow__controls button:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.react-flow__controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MiniMap styling */
+.react-flow__minimap {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(255, 255, 255, 0.6);
+}
+
+.react-flow__minimap-node {
+  fill: #E2E8F0;
+  stroke: none;
+}
+
+.react-flow__minimap-node.selected {
+  fill: #44924C;
+}

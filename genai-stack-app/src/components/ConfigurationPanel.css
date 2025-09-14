@@ -1,0 +1,220 @@
+.configuration-panel {
+  width: 350px;
+  background: #fff;
+  border-left: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.config-panel-header {
+  padding: 20px;
+  border-bottom: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+
+.config-panel-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.config-panel-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0F172A;
+  margin: 0;
+  flex: 1;
+}
+
+.config-panel-subtitle {
+  font-size: 14px;
+  color: #6B7280;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.config-close {
+  padding: 4px;
+  color: #6B7280;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.config-close:hover {
+  color: #374151;
+  background-color: #F3F4F6;
+}
+
+.config-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 2px;
+}
+
+.config-field input,
+.config-field select,
+.config-field textarea {
+  padding: 10px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.config-field input:focus,
+.config-field select:focus,
+.config-field textarea:focus {
+  outline: none;
+  border-color: #44924C;
+  box-shadow: 0 0 0 3px rgba(68, 146, 76, 0.1);
+}
+
+.config-field textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.config-field input[type="file"] {
+  padding: 8px;
+  background: #F9FAFB;
+  border: 1px dashed #D1D5DB;
+  cursor: pointer;
+}
+
+.config-field input[type="file"]:hover {
+  border-color: #44924C;
+  background: #F0FDF4;
+}
+
+.config-field input[type="range"] {
+  padding: 0;
+  height: 4px;
+  background: #E5E7EB;
+}
+
+.config-field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #44924C;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.slider-value-display {
+  font-size: 12px;
+  color: #6B7280;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.config-field small {
+  font-size: 12px;
+  color: #6B7280;
+  line-height: 1.4;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.upload-status {
+  padding: 8px 12px;
+  background: #F0F9FF;
+  border: 1px solid #E0F2FE;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #0C4A6E;
+}
+
+.output-preview {
+  background: #F8FAFC;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 13px;
+}
+
+.no-selection,
+.no-configuration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #9CA3AF;
+  text-align: center;
+  padding: 40px;
+}
+
+.no-selection-icon,
+.no-config-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.config-actions {
+  padding: 20px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.config-help {
+  text-align: right;
+}
+
+.config-help small {
+  color: #9CA3AF;
+  font-size: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .configuration-panel {
+    width: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    z-index: 100;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+  }
+}

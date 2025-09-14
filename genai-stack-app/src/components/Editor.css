@@ -1,0 +1,380 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  height: 93vh;
+  background-color: #F6F6F6;
+}
+
+/* ---------- Header ---------- */
+.editor-header {
+  background: white;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.editor-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.editor-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+  margin: 0;
+}
+
+.editor-header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.toolbar-btn {
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toolbar-btn:disabled:hover {
+  background-color: transparent;
+  transform: none;
+}
+
+.editor-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Content ---------- */
+.editor-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- Component Palette ---------- */
+.components-palette {
+  width: 240px;
+  background: #fff;
+  border-right: 1px solid #E2E8F0;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.palette-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0F172A;
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.components-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #D1D5DB;
+  font-size: 14px;
+  color: #374151;
+  cursor: grab;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.palette-item:hover {
+  background-color: #F9FAFB;
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.palette-item:active {
+  cursor: grabbing;
+}
+
+.component-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.component-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.drag-handle {
+  color: #9CA3AF;
+  cursor: grab;
+  font-size: 16px;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* ---------- Canvas ---------- */
+.canvas-container {
+  flex: 1;
+  position: relative;
+  background: #F6F6F6;
+}
+
+.react-flow {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---------- Node Components ---------- */
+.canvas-component {
+  background: white;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.canvas-component:hover {
+  border-color: #94A3B8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.canvas-component.selected {
+  border-color: #44924C;
+  box-shadow: 0 0 0 3px rgba(68, 146, 76, 0.2);
+}
+
+.component-header {
+  background: #F8FAFC;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E2E8F0;
+  border-radius: 6px 6px 0 0;
+}
+
+.component-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.component-body {
+  padding: 16px;
+}
+
+.component-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.component-field {
+  margin-bottom: 10px;
+}
+
+.component-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6B7280;
+}
+
+.component-field input,
+.component-field select,
+.component-field textarea {
+  padding: 6px 8px;
+  border: 1px solid #D1D5DB;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.component-field input:focus,
+.component-field select:focus,
+.component-field textarea:focus {
+  outline: none;
+  border-color: #44924C;
+}
+
+.component-field textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+/* ---------- Node Type Colors ---------- */
+.canvas-component.input .component-header { background: #EDF3FF; }
+.canvas-component.llm .component-header { background: #F0F9FF; }
+.canvas-component.output .component-header { background: #F0FDF4; }
+.canvas-component.knowledge .component-header { background: #FEF3C7; }
+.canvas-component.websearch .component-header { background: #FDF2F8; }
+
+/* ---------- Configuration Panel ---------- */
+.config-panel-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.config-close {
+  padding: 2px;
+  color: #6B7280;
+}
+
+.config-close:hover {
+  color: #374151;
+  background-color: #F3F4F6;
+}
+
+/* ---------- Floating Actions ---------- */
+.editor-actions {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 100;
+}
+
+.action-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+  font-size: 20px;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.play-btn { 
+  background-color: #44924C; 
+  order: 1;
+}
+.play-btn:hover { background-color: #3a7a41; }
+
+.chat-btn { 
+  background-color: #3B82F6; 
+  order: 2;
+}
+.chat-btn:hover { background-color: #2563EB; }
+
+/* ---------- Button States ---------- */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+  .editor-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+  
+  .editor-header-left,
+  .editor-header-center,
+  .editor-header-right {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .editor-toolbar {
+    justify-content: center;
+  }
+  
+  .components-palette {
+    width: 200px;
+  }
+  
+  .editor-actions {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .action-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .editor-content {
+    flex-direction: column;
+  }
+  
+  .components-palette {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 12px;
+  }
+  
+  .components-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  
+  .palette-item {
+    min-width: 120px;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+  
+  .component-name {
+    font-size: 12px;
+  }
+}
